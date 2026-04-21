@@ -4,7 +4,7 @@ from tf_keras.models import load_model
 from PIL import Image, ImageOps
 import numpy as np
 from model import *
-bot = telebot.TeleBot("8732930999:AAEeoFhSnDRmAxLktv8--Tmb8WadJwXtO50")
+bot = telebot.TeleBot(TOKEN)
     
 @bot.message_handler(commands=['start'])
 def send_welcome(message):
@@ -34,7 +34,8 @@ def handle_docs_photo(message):
     with open(file_name, 'wb') as new_file:
         new_file.write(downloaded_file)
     result = get_class(model_path="keras_model.h5", labels_path="labels.txt", image_path=file_name)
-    bot.reply_to(message, result)
+    text = f'Это {result[0]}с вероятностью {result[1]}'
+    bot.reply_to(message, text)
         
 
 
